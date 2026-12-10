@@ -1,0 +1,22 @@
+[project]
+name = "speakcircle"
+version = "0.1.0"
+description = "Speak up, in good company: group speaking practice with debate, interview, pitch and storytelling formats."
+requires-python = ">=3.11"
+
+# Ruff: the linter and formatter that keeps the Python code clean and consistent.
+#   ruff check .      find problems (unused imports, risky patterns, import order)
+#   ruff format .     format every file the same way
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["venv"]
+
+[tool.ruff.lint]
+# E/F: real errors, I: sorted imports, B: likely bugs, UP: modern Python, SIM: simpler code
+select = ["E", "F", "I", "B", "UP", "SIM"]
+# FastAPI's Depends(...) in default arguments is intended, not a bug
+ignore = ["B008"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

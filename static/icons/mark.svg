@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="SpeakCircle">
+  <!-- SpeakCircle mark: five people around a circle, one voice in the middle -->
+  <rect width="32" height="32" rx="8" fill="#3b2a91"/>
+  <circle cx="16" cy="16" r="10" fill="none" stroke="#ffffff" stroke-opacity="0.33" stroke-width="1.2"/>
+  <g fill="#ffffff">
+    <circle cx="16" cy="6" r="2.7"/>
+    <circle cx="25.51" cy="12.91" r="2.7"/>
+    <circle cx="21.88" cy="24.09" r="2.7"/>
+    <circle cx="10.12" cy="24.09" r="2.7"/>
+    <circle cx="6.49" cy="12.91" r="2.7"/>
+  </g>
+  <circle cx="16" cy="16" r="4.6" fill="#e0901f"/>
+</svg>

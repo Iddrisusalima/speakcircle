@@ -1,0 +1,21 @@
+fastapi==0.136.3
+uvicorn==0.48.0
+python-dotenv==1.2.2
+sqlalchemy==2.0.50
+
+# Online PostgreSQL (Neon), used when DATABASE_URL is set
+psycopg[binary]==3.3.9
+
+# Continue with Google: checks Google's sign-in token
+google-auth==2.62.2
+requests
+
+# Gemini, for topic suggestions
+google-genai==3.8.0
+
+# Tests
+pytest==8.4.2
+httpx==0.28.1
+
+# Code style: ruff check . and ruff format .
+ruff==0.17.7
