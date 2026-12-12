@@ -34,6 +34,7 @@ live audio is step 2.
 - [Installation](#installation)
 - [Usage](#usage)
 - [API](#api)
+- [Deployment](#deployment)
 - [Verification](#verification)
 - [What I Learned](#what-i-learned)
 - [Roadmap and limitations](#roadmap-and-limitations)
@@ -160,6 +161,9 @@ tests/                   51 pytest tests, see Verification
 docs/screenshots/        The images in this README
 notes/learning-log.md    What each step taught, including the bugs
 
+Dockerfile               The image Render builds and runs
+render.yaml              Render Blueprint: the web service and its settings
+.dockerignore            Keeps .env, data and tests out of the image
 requirements.txt         Pinned dependencies
 pyproject.toml           Ruff (lint and format) and pytest settings
 .env.example             Template for environment variables (tracked)
@@ -257,6 +261,31 @@ All routes are under `/api` and answer JSON. Interactive docs: `/docs`.
 | `GET /rooms/{code}` | signed in | Room and your role card; counts as a check-in |
 | `POST /rooms/{code}/join`, `/leave` | signed in | Take or give up a seat |
 | `POST /rooms/{code}/start`, `/roles/next`, `/topic`, `/end` | host | Run the call |
+
+---
+
+## Deployment
+
+SpeakCircle runs on free tiers only: a **Render** web service built from the
+`Dockerfile`, and a **Neon** PostgreSQL database. `render.yaml` describes the
+service, so Render can create it in a few clicks.
+
+1. **Database.** In [Neon](https://neon.tech), create a project and copy its
+   connection string (the *direct* one, not the pooled one).
+2. **Service.** In [Render](https://render.com): *New* -> *Blueprint* -> pick this
+   repository. Render reads `render.yaml` and asks for the secret values.
+3. **Secrets.** Paste the Neon string into `DATABASE_URL` and your Gemini key into
+   `GOOGLE_API_KEY`. They live in Render's settings, never in the repository:
+   `.dockerignore` keeps `.env` out of the image.
+4. **Deploy.** Render builds the image and checks `/health`. Every push to `main`
+   redeploys.
+
+Without `DATABASE_URL` the app still starts, but on a local SQLite file that is
+wiped whenever Render restarts the service. The free service sleeps after 15
+minutes without visitors and takes about a minute to wake.
+
+For *Continue with Google*, add the Render address as an authorised JavaScript
+origin on your Google OAuth client and set `GOOGLE_CLIENT_ID`.
 
 ---
 
